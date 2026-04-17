@@ -1,32 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar">
 <head>
-    <title>TapNova</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta charset="UTF-8">
+  <title>TapNova 🌌</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f0f2d, #1b1b3a);
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 40px;
+    }
+
+    .card {
+      margin: 30px auto;
+      padding: 20px;
+      width: 300px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    button {
+      padding: 20px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: #6c5ce7;
+      color: white;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #a29bfe;
+      transform: scale(1.05);
+    }
+
+    .stats {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
 </head>
-<body style="background:#0f172a;color:white;text-align:center;">
 
-<h1>🌌 TapNova</h1>
+<body>
 
-<h2 id="count">0</h2>
-<p id="energy">⚡ 500/500</p>
+  <h1>🌌 TapNova</h1>
 
-<button onclick="tap()" style="padding:20px;font-size:20px;">🖱️ TAP</button>
+  <div class="card">
+    <button onclick="tap()">🖱️ اضغط هنا</button>
 
-<script>
-let count = 0;
-let energy = 500;
+    <div class="stats">
+      <p>🖱️ النقرات: <span id="clicks">0</span></p>
+      <p>💰 الأرباح: <span id="coins">0</span> Nova</p>
+    </div>
+  </div>
 
-function tap() {
-    if (energy <= 0) return;
+  <script>
+    let clicks = 0;
+    let coins = 0;
 
-    count++;
-    energy--;
+    function tap() {
+      clicks++;
+      coins += 1;
 
-    document.getElementById("count").innerText = count;
-    document.getElementById("energy").innerText = "⚡ " + energy + "/500";
-}
-</script>
+      document.getElementById("clicks").innerText = clicks;
+      document.getElementById("coins").innerText = coins;
+    }
+  </script>
 
 </body>
 </html>
